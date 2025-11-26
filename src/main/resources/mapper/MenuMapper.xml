@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rbac.mapper.MenuMapper">
+
+    <!-- 查询菜单树 -->
+    <select id="selectMenuTree" resultType="com.rbac.domain.MenuDO">
+        SELECT 
+            m.id, m.menu_name, m.menu_code, m.parent_id, m.menu_type,
+            m.path, m.icon, m.sort_order, m.status, m.created_at, m.updated_at,
+            COUNT(rm.role_id) as role_count
+        FROM menus m
+        LEFT JOIN role_menus rm ON m.id = rm.menu_id
+        WHERE m.deleted = 0 AND m.status = 'active'
+        GROUP BY m.id
+        ORDER BY m.sort_order, m.menu_name
+    </select>
+
+    <!-- 根据用户ID查询用户菜单 -->
+    <select id="selectUserMenus" resultType="com.rbac.domain.MenuDO">
+        SELECT DISTINCT
+            m.id, m.menu_name, m.menu_code, m.parent_id, m.menu_type,
+            m.path, m.icon, m.sort_order, m.status
+        FROM user_roles ur
+        JOIN role_menus rm ON ur.role_id = rm.role_id
+        JOIN menus m ON rm.menu_id = m.id
+        WHERE ur.user_id = #{userId}
+        AND m.deleted = 0
+        AND m.status = 'active'
+        ORDER BY m.sort_order, m.menu_name
+    </select>
+
+    <!-- 根据角色ID查询角色菜单 -->
+    <select id="selectRoleMenus" resultType="com.rbac.domain.MenuDO">
+        SELECT 
+            m.id, m.menu_name, m.menu_code, m.parent_id, m.menu_type,
+            m.path, m.icon, m.sort_order, m.status
+        FROM role_menus rm
+        JOIN menus m ON rm.menu_id = m.id
+        WHERE rm.role_id = #{roleId}
+        AND m.deleted = 0
+        AND m.status = 'active'
+        ORDER BY m.sort_order, m.menu_name
+    </select>
+
+    <!-- 检查菜单代码是否存在 -->
+    <select id="checkMenuCodeExists" resultType="int">
+        SELECT COUNT(*) 
+        FROM menus 
+        WHERE menu_code = #{menuCode} 
+        AND deleted = 0
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <!-- 检查菜单是否有子菜单 -->
+    <select id="checkMenuHasChildren" resultType="int">
+        SELECT COUNT(*) 
+        FROM menus 
+        WHERE parent_id = #{menuId} 
+        AND deleted = 0
+    </select>
+
+    <!-- 检查菜单是否被角色使用 -->
+    <select id="checkMenuUsedByRoles" resultType="int">
+        SELECT COUNT(*) 
+        FROM role_menus 
+        WHERE menu_id = #{menuId}
+    </select>
+
+</mapper>

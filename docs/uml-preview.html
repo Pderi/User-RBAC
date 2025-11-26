@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RBAC UML 预览（Mermaid）</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; margin: 24px; }
+    h2 { margin-top: 40px; }
+    .mermaid { margin: 16px 0; }
+    .tip { color: #666; font-size: 12px; }
+    code { background: #f6f8fa; padding: 2px 6px; border-radius: 4px; }
+  </style>
+  <!-- 使用 Mermaid 官方 CDN 渲染 -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true, securityLevel: 'loose' });
+  </script>
+  <!-- 说明：此页面与 docs/UML.md 内容对应，若更新 UML.md，可同步更新此处图表定义。 -->
+</head>
+<body>
+  <h1>用户权限管理系统（RBAC）UML 预览</h1>
+  <p class="tip">若在 IDE 中未能渲染 Mermaid，可直接用浏览器打开本文件以查看图表。</p>
+
+  <h2>用例图</h2>
+  <div class="mermaid">
+flowchart LR
+    %% Actors（用 flowchart 近似表示 actor）
+    actorUser([用户])
+    actorAdmin([管理员])
+
+    %% System boundary
+    subgraph System[用户权限管理系统]
+        UC_Login(登录)
+        UC_Logout(登出)
+        UC_ViewDashboard(查看仪表盘)
+        UC_BrowseMenus(浏览菜单)
+        UC_AccessProtected(访问受保护资源)
+
+        UC_UserCRUD(管理用户: 新增/编辑/删除/查询)
+        UC_RoleCRUD(管理角色: 新增/编辑/删除/查询)
+        UC_PermCRUD(管理权限: 新增/编辑/删除/查询)
+        UC_MenuCRUD(管理菜单: 新增/编辑/删除/查询)
+        UC_AssignRole(为用户分配/移除角色)
+        UC_AssignPerm(为角色分配/移除权限)
+    end
+
+    %% Relations
+    actorUser --> UC_Login
+    actorUser --> UC_ViewDashboard
+    actorUser --> UC_BrowseMenus
+    actorUser --> UC_AccessProtected
+    actorUser --> UC_Logout
+
+    actorAdmin --- actorUser
+    actorAdmin --> UC_UserCRUD
+    actorAdmin --> UC_RoleCRUD
+    actorAdmin --> UC_PermCRUD
+    actorAdmin --> UC_MenuCRUD
+    actorAdmin --> UC_AssignRole
+    actorAdmin --> UC_AssignPerm
+  </div>
+
+  <h2>活动图（登录与权限校验）</h2>
+  <div class="mermaid">
+flowchart TD
+    A[开始] --> B[输入用户名/密码]
+    B --> C{校验格式}
+    C -- 不通过 --> Z1[提示错误] --> B
+    C -- 通过 --> D[调用后端 AuthController/login]
+    D --> E{认证成功?}
+    E -- 否 --> Z2[返回 401/错误信息] --> B
+    E -- 是 --> F[签发 JWT]
+    F --> G[前端存储 Token]
+    G --> H[访问受保护页面/接口]
+    H --> I[后端 JwtAuthenticationFilter 提取并校验 Token]
+    I --> J{Token 有效?}
+    J -- 否 --> Z3[返回 401 未认证] --> H
+    J -- 是 --> K[PermissionService 权限校验]
+    K --> L{有权限?}
+    L -- 否 --> Z4[返回 403 无权限]
+    L -- 是 --> M[执行业务逻辑]
+    M --> N[返回结果]
+    N --> O[结束]
+  </div>
+
+  <h2>活动图（用户管理 CRUD）</h2>
+  <div class="mermaid">
+flowchart TD
+    A[开始] --> B[管理员进入用户管理]
+    B --> C{操作类型}
+    C -- 查询 --> D[输入筛选条件/分页]
+    D --> E[调用 UserController.list]
+    E --> F[展示用户列表] --> Z[结束]
+
+    C -- 新增 --> G[填写用户信息]
+    G --> H[调用 UserController.create]
+    H --> I{成功?}
+    I -- 否 --> I1[提示失败原因] --> G
+    I -- 是 --> I2[刷新列表] --> Z
+
+    C -- 编辑 --> J[选择用户并修改]
+    J --> K[调用 UserController.update]
+    K --> L{成功?}
+    L -- 否 --> L1[提示失败原因] --> J
+    L -- 是 --> L2[刷新列表] --> Z
+
+    C -- 删除 --> M[选择用户]
+    M --> N[确认删除]
+    N --> O[调用 UserController.delete]
+    O --> P{成功?}
+    P -- 否 --> P1[提示失败原因] --> M
+    P -- 是 --> P2[刷新列表] --> Z
+  </div>
+
+  <h2>顺序图（登录流程）</h2>
+  <div class="mermaid">
+sequenceDiagram
+    participant B as 浏览器
+    participant FE as 前端应用
+    participant BE as 后端 AuthController
+    participant US as UserService
+    participant DB as 数据库
+    participant JWT as JwtUtil
+
+    B->>FE: 提交用户名/密码
+    FE->>BE: POST /api/auth/login {username,password}
+    BE->>US: 校验凭证
+    US->>DB: 查询用户与凭证
+    DB-->>US: 用户记录/密码哈希
+    US-->>BE: 认证结果
+    alt 成功
+        BE->>JWT: 生成 JWT(token)
+        JWT-->>BE: token
+        BE-->>FE: 200 {token, 用户信息}
+        FE-->>B: 存储 token 并跳转
+    else 失败
+        BE-->>FE: 401/错误信息
+        FE-->>B: 显示错误
+    end
+  </div>
+
+  <h2>顺序图（受保护接口与权限校验）</h2>
+  <div class="mermaid">
+sequenceDiagram
+    participant B as 浏览器
+    participant FE as 前端应用
+    participant BE as 后端受保护控制器
+    participant F as JwtAuthenticationFilter
+    participant PS as PermissionService
+
+    B->>FE: 发起业务操作
+    FE->>BE: 请求 API(Authorization: Bearer token)
+    BE->>F: 过滤器拦截
+    F->>F: 解析/验证 token
+    alt token 无效
+        F-->>BE: 拒绝
+        BE-->>FE: 401 未认证
+    else token 有效
+        F-->>BE: 放行，设置认证上下文
+        BE->>PS: 校验权限(用户, 资源, 操作)
+        alt 无权限
+            PS-->>BE: 不允许
+            BE-->>FE: 403 无权限
+        else 有权限
+            PS-->>BE: 允许
+            BE-->>FE: 200 数据
+        end
+    end
+  </div>
+
+  <h2>顺序图（为用户分配角色）</h2>
+  <div class="mermaid">
+sequenceDiagram
+    participant FE as 前端应用
+    participant RC as RoleController
+    participant US as UserService
+    participant RS as RoleService
+    participant DB as 数据库
+
+    FE->>RC: POST /api/roles/assign {userId, roleIds}
+    RC->>US: 校验用户存在性
+    US->>DB: 查询用户
+    DB-->>US: 用户存在
+    RC->>RS: 绑定用户与角色
+    RS->>DB: 更新 user_role 关联
+    DB-->>RS: OK
+    RS-->>RC: OK
+    RC-->>FE: 200 分配成功
+  </div>
+
+  <h2>包图</h2>
+  <div class="mermaid">
+flowchart LR
+    controller["com.rbac.controller"] --> service["com.rbac.service"]
+    service --> service_impl["com.rbac.service.impl"]
+    service --- mapper["com.rbac.mapper"]
+    controller --- dto["com.rbac.dto"]
+    controller --- vo["com.rbac.vo"]
+    mapper --- entity["com.rbac.entity"]
+    domain["com.rbac.domain"] --- entity
+    controller --- util["com.rbac.util"]
+    service --- util
+    filter["com.rbac.filter"] --- util
+    config["com.rbac.config"] --- filter
+    controller --- common["com.rbac.common"]
+
+    fe_views["fe.views"] --> fe_api["fe.api"]
+    fe_views --> fe_stores["fe.stores"]
+    fe_views --> fe_router["fe.router"]
+    fe_api --> fe_types["fe.types"]
+  </div>
+
+  <h2>部署图</h2>
+  <div class="mermaid">
+flowchart LR
+    Browser[浏览器] --> FEApp[前端静态资源]
+    FEApp --> SpringBoot[后端服务]
+    SpringBoot --> MySQL[(MySQL)]
+    SpringBoot -.-> Secrets[JWT 密钥]
+  </div>
+
+  <h2>类图（MVC 与服务分层）</h2>
+  <div class="mermaid">
+classDiagram
+    direction LR
+
+    class AuthController
+    class UserController
+    class RoleController
+    class PermissionController
+    class MenuController
+
+    class UserService
+    class RoleService
+    class PermissionService
+    class MenuService
+
+    class UserServiceImpl
+    class RoleServiceImpl
+    class PermissionServiceImpl
+    class MenuServiceImpl
+
+    class UserMapper
+    class RoleMapper
+    class PermissionMapper
+    class MenuMapper
+
+    class JwtAuthenticationFilter
+    class JwtUtil
+    class SecurityConfig
+    class BeanConverter
+
+    AuthController --> UserService
+    UserController --> UserService
+    RoleController --> RoleService
+    PermissionController --> PermissionService
+    MenuController --> MenuService
+
+    UserService <|.. UserServiceImpl
+    RoleService <|.. RoleServiceImpl
+    PermissionService <|.. PermissionServiceImpl
+    MenuService <|.. MenuServiceImpl
+
+    UserServiceImpl --> UserMapper
+    RoleServiceImpl --> RoleMapper
+    PermissionServiceImpl --> PermissionMapper
+    MenuServiceImpl --> MenuMapper
+
+    BeanConverter ..> UserMapper
+    JwtAuthenticationFilter ..> JwtUtil
+    SecurityConfig ..> JwtAuthenticationFilter
+  </div>
+  <h2>类图（核心领域模型）</h2>
+  <div class="mermaid">
+classDiagram
+    direction LR
+
+    class User {
+      +Long id
+      +String username
+      +String passwordHash
+      +String nickname
+      +Boolean enabled
+      +Date createdAt
+    }
+
+    class Role {
+      +Long id
+      +String code
+      +String name
+      +String description
+    }
+
+    class Permission {
+      +Long id
+      +String code
+      +String name
+      +String resource
+      +String action
+    }
+
+    class Menu {
+      +Long id
+      +String name
+      +String path
+      +String component
+      +Long parentId
+      +Integer sort
+    }
+
+    User "*" -- "*" Role : user_role
+    Role "*" -- "*" Permission : role_permission
+    Role "*" -- "*" Menu : role_menu
+    Menu "1" -- "*" Menu : parent-child
+  </div>
+
+</body>
+</html>
+
+

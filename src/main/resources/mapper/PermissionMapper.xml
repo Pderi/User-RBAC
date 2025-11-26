@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rbac.mapper.PermissionMapper">
+
+    <!-- 根据角色ID查询权限列表 -->
+    <select id="selectPermissionsByRoleId" resultType="com.rbac.dto.PermissionDTO">
+        SELECT 
+            p.id,
+            p.permission_name,
+            p.permission_code,
+            p.menu_id,
+            p.operation_type,
+            p.description,
+            p.status,
+            m.menu_name,
+            m.menu_code
+        FROM permissions p
+        LEFT JOIN menus m ON p.menu_id = m.id
+        INNER JOIN role_permissions rp ON p.id = rp.permission_id
+        WHERE rp.role_id = #{roleId}
+        AND p.deleted = 0
+        AND p.status = 'active'
+        ORDER BY m.sort_order, p.operation_type
+    </select>
+
+    <!-- 根据用户ID查询权限列表 -->
+    <select id="selectPermissionsByUserId" resultType="com.rbac.dto.PermissionDTO">
+        SELECT DISTINCT
+            p.id,
+            p.permission_name,
+            p.permission_code,
+            p.menu_id,
+            p.operation_type,
+            p.description,
+            p.status,
+            m.menu_name,
+            m.menu_code
+        FROM permissions p
+        LEFT JOIN menus m ON p.menu_id = m.id
+        INNER JOIN role_permissions rp ON p.id = rp.permission_id
+        INNER JOIN user_roles ur ON rp.role_id = ur.role_id
+        WHERE ur.user_id = #{userId}
+        AND p.deleted = 0
+        AND p.status = 'active'
+        ORDER BY m.sort_order, p.operation_type
+    </select>
+
+    <!-- 分页查询权限列表（带菜单信息） -->
+    <select id="selectPermissionPageWithMenu" resultType="com.rbac.dto.PermissionDTO">
+        SELECT 
+            p.id,
+            p.permission_name,
+            p.permission_code,
+            p.menu_id,
+            p.operation_type,
+            p.description,
+            p.status,
+            p.created_at,
+            p.updated_at,
+            m.menu_name
+        FROM permissions p
+        LEFT JOIN menus m ON p.menu_id = m.id
+        WHERE p.deleted = 0
+        <if test="permissionName != null and permissionName != ''">
+            AND p.permission_name LIKE CONCAT('%', #{permissionName}, '%')
+        </if>
+        <if test="permissionCode != null and permissionCode != ''">
+            AND p.permission_code LIKE CONCAT('%', #{permissionCode}, '%')
+        </if>
+        <if test="menuId != null">
+            AND p.menu_id = #{menuId}
+        </if>
+        <if test="operationType != null and operationType != ''">
+            AND p.operation_type = #{operationType}
+        </if>
+        <if test="status != null and status != ''">
+            AND p.status = #{status}
+        </if>
+        ORDER BY m.sort_order, p.operation_type
+    </select>
+
+    <!-- 根据菜单ID查询权限列表 -->
+    <select id="selectPermissionsByMenuId" resultType="com.rbac.domain.PermissionDO">
+        SELECT 
+            id,
+            permission_name,
+            permission_code,
+            menu_id,
+            operation_type,
+            description,
+            status,
+            created_at,
+            updated_at
+        FROM permissions
+        WHERE menu_id = #{menuId}
+        AND deleted = 0
+        ORDER BY operation_type
+    </select>
+
+    <!-- 根据权限代码查询权限 -->
+    <select id="selectByPermissionCode" resultType="com.rbac.domain.PermissionDO">
+        SELECT 
+            id,
+            permission_name,
+            permission_code,
+            menu_id,
+            operation_type,
+            description,
+            status,
+            created_at,
+            updated_at
+        FROM permissions
+        WHERE permission_code = #{permissionCode}
+        AND deleted = 0
+    </select>
+
+    <!-- 删除角色权限关联 -->
+    <delete id="deleteRolePermissions">
+        DELETE FROM role_permissions WHERE role_id = #{roleId}
+    </delete>
+
+    <!-- 批量插入角色权限关联 -->
+    <insert id="insertRolePermissions">
+        INSERT INTO role_permissions (role_id, permission_id, created_at)
+        VALUES
+        <foreach collection="permissionIds" item="permissionId" separator=",">
+            (#{roleId}, #{permissionId}, NOW())
+        </foreach>
+    </insert>
+
+</mapper>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rbac.mapper.UserMapper">
+
+    <!-- 分页查询用户列表（带角色信息） -->
+    <select id="selectUserPageWithRoles" resultType="com.rbac.domain.UserDO">
+        SELECT 
+            u.id, u.username, u.email, u.real_name, u.phone, u.status,
+            u.created_at, u.updated_at,
+            GROUP_CONCAT(r.role_name) as roles
+        FROM users u
+        LEFT JOIN user_roles ur ON u.id = ur.user_id
+        LEFT JOIN roles r ON ur.role_id = r.id
+        <where>
+            u.deleted = 0
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="realName != null and realName != ''">
+                AND u.real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND u.status = #{status}
+            </if>
+        </where>
+        GROUP BY u.id
+        ORDER BY u.created_at DESC
+    </select>
+
+    <!-- 根据用户ID查询用户角色 -->
+    <select id="selectUserRoleIds" resultType="java.lang.Long">
+        SELECT role_id 
+        FROM user_roles 
+        WHERE user_id = #{userId}
+    </select>
+
+    <!-- 根据用户ID查询用户角色详情 -->
+    <select id="selectUserRoles" resultType="com.rbac.domain.RoleDO">
+        SELECT r.id, r.role_name, r.role_code, r.description, r.status, r.created_at, r.updated_at
+        FROM user_roles ur
+        JOIN roles r ON ur.role_id = r.id
+        WHERE ur.user_id = #{userId}
+        AND r.deleted = 0
+    </select>
+
+    <!-- 根据用户ID查询用户权限 -->
+    <select id="selectUserPermissions" resultType="java.lang.String">
+        SELECT CONCAT(m.menu_code, ':', rp.operation_code) as permission
+        FROM user_roles ur
+        JOIN role_permissions rp ON ur.role_id = rp.role_id
+        JOIN menus m ON rp.menu_id = m.id
+        WHERE ur.user_id = #{userId}
+        AND m.status = 'active'
+    </select>
+
+    <!-- 检查用户名是否存在 -->
+    <select id="checkUsernameExists" resultType="int">
+        SELECT COUNT(*) 
+        FROM users 
+        WHERE username = #{username} 
+        AND deleted = 0
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <!-- 检查邮箱是否存在 -->
+    <select id="checkEmailExists" resultType="int">
+        SELECT COUNT(*) 
+        FROM users 
+        WHERE email = #{email} 
+        AND deleted = 0
+        <if test="excludeId != null">
+            AND id != #{excludeId}
+        </if>
+    </select>
+
+    <!-- 删除用户的所有角色 -->
+    <delete id="deleteUserRoles">
+        DELETE FROM user_roles WHERE user_id = #{userId}
+    </delete>
+
+    <!-- 为用户分配角色 -->
+    <insert id="insertUserRole">
+        INSERT INTO user_roles (user_id, role_id, created_at)
+        VALUES (#{userId}, #{roleId}, NOW())
+    </insert>
+
+</mapper>

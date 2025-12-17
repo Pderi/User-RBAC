@@ -7,16 +7,16 @@ import javax.validation.constraints.NotBlank;
 /**
  * 登录请求DTO
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class LoginRequest {
 
   /**
-   * 用户名
+   * 用户
    */
-  @NotBlank(message = "用户名不能为空")
+  @NotBlank(message = "用户名不能为")
   private String username;
 
   /**

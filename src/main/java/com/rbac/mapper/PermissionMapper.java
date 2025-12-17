@@ -12,8 +12,8 @@ import java.util.List;
 /**
  * 权限Mapper接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Mapper
 public interface PermissionMapper extends BaseMapper<PermissionDO> {
@@ -29,7 +29,7 @@ public interface PermissionMapper extends BaseMapper<PermissionDO> {
   List<PermissionDTO> selectPermissionsByUserId(@Param("userId") Long userId);
 
   /**
-   * 分页查询权限列表（带菜单信息）
+   * 分页查询权限列表（带菜单信息
    */
   Page<PermissionDTO> selectPermissionPageWithMenu(Page<PermissionDTO> page,
       @Param("permissionName") String permissionName,

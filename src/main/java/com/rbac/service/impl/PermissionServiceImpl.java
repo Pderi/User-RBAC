@@ -18,10 +18,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * 权限服务实现类（简化版）
+ * 权限服务实现类（简化版
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @Service
@@ -69,15 +69,15 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
   @Override
   @Transactional(rollbackFor = Exception.class)
   public void assignRolePermissions(Long roleId, List<Long> permissionIds) {
-    // 先删除角色现有权限
+    // 先删除角色现有权
     baseMapper.deleteRolePermissions(roleId);
 
-    // 添加新权限
+    // 添加新权
     if (permissionIds != null && !permissionIds.isEmpty()) {
       baseMapper.insertRolePermissions(roleId, permissionIds);
     }
 
-    log.info("角色 {} 权限分配完成，权限数量: {}", roleId, permissionIds.size());
+    log.info("角色 {} 权限分配完成，权限数 {}", roleId, permissionIds.size());
   }
 
   @Override

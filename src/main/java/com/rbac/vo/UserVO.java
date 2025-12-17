@@ -8,8 +8,8 @@ import java.util.List;
 /**
  * 用户视图对象
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class UserVO {
@@ -20,7 +20,7 @@ public class UserVO {
   private Long id;
 
   /**
-   * 用户名
+   * 用户
    */
   private String username;
 
@@ -35,7 +35,7 @@ public class UserVO {
   private String email;
 
   /**
-   * 手机号
+   * 手机
    */
   private String phone;
 

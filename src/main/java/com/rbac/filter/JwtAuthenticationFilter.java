@@ -22,10 +22,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * JWT认证过滤器
+ * JWT认证过滤
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @Component
@@ -68,7 +68,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     // 验证token
     if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
       if (jwtUtil.validateToken(token, username)) {
-        log.debug("Token验证成功，用户: {}", username);
+        log.debug("Token验证成功，用 {}", username);
 
         AuthenticatedUser principal = buildAuthenticatedUser(userId);
         if (principal != null) {
@@ -84,10 +84,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
           SecurityContextHolder.getContext().setAuthentication(authToken);
         } else {
-          log.warn("用户不存在或已禁用: {}", userId);
+          log.warn("用户不存在或已禁 {}", userId);
         }
       } else {
-        log.warn("Token验证失败，用户: {}", username);
+        log.warn("Token验证失败，用 {}", username);
       }
     }
 

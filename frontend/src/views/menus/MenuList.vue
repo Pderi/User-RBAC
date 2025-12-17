@@ -64,66 +64,69 @@
       </div>
       
       <!-- 表格 -->
-      <el-table
-        :data="tableData"
-        v-loading="loading"
-        stripe
-        border
-        style="width: 100%"
-        row-key="id"
-        :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
-        :default-expand-all="false"
-      >
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="menuName" label="菜单名称" min-width="180" show-overflow-tooltip />
-        <el-table-column prop="menuCode" label="菜单代码" min-width="180" show-overflow-tooltip />
-        <el-table-column prop="path" label="路径" min-width="220" show-overflow-tooltip />
-        <el-table-column prop="icon" label="图标" width="100">
-          <template #default="{ row }">
-            <el-icon v-if="row.icon && isValidIcon(row.icon)">
-              <component :is="row.icon" />
-            </el-icon>
-            <span v-else>-</span>
-          </template>
-        </el-table-column>
-        <el-table-column prop="sortOrder" label="排序" width="100" />
-        <el-table-column prop="status" label="状态" width="120">
-          <template #default="{ row }">
-            <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
-              {{ row.status === 'active' ? '激活' : '禁用' }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="createdAt" label="创建时间" min-width="200" />
-        <el-table-column label="操作" fixed="right" min-width="240">
-          <template #default="{ row }">
-            <el-button
-              type="primary"
-              size="small"
-              v-if="hasPermission('menu_management:query')"
-              @click="handleView(row)"
-            >
-              查看
-            </el-button>
-            <el-button
-              type="warning"
-              size="small"
-              v-if="hasPermission('menu_management:update')"
-              @click="handleEdit(row)"
-            >
-              编辑
-            </el-button>
-            <el-button
-              type="danger"
-              size="small"
-              v-if="hasPermission('menu_management:delete')"
-              @click="handleDelete(row)"
-            >
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="table-wrapper">
+        <el-table
+          :data="tableData"
+          v-loading="loading"
+          stripe
+          border
+          style="width: 100%"
+          height="100%"
+          row-key="id"
+          :tree-props="{ children: 'children', hasChildren: 'hasChildren' }"
+          :default-expand-all="false"
+        >
+          <el-table-column prop="id" label="ID" width="80" />
+          <el-table-column prop="menuName" label="菜单名称" min-width="180" show-overflow-tooltip />
+          <el-table-column prop="menuCode" label="菜单代码" min-width="180" show-overflow-tooltip />
+          <el-table-column prop="path" label="路径" min-width="220" show-overflow-tooltip />
+          <el-table-column prop="icon" label="图标" width="100">
+            <template #default="{ row }">
+              <el-icon v-if="row.icon && isValidIcon(row.icon)">
+                <component :is="row.icon" />
+              </el-icon>
+              <span v-else>-</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="sortOrder" label="排序" width="100" />
+          <el-table-column prop="status" label="状态" width="120">
+            <template #default="{ row }">
+              <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
+                {{ row.status === 'active' ? '激活' : '禁用' }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="createdAt" label="创建时间" min-width="200" />
+          <el-table-column label="操作" fixed="right" min-width="240">
+            <template #default="{ row }">
+              <el-button
+                type="primary"
+                size="small"
+                v-if="hasPermission('menu_management:query')"
+                @click="handleView(row)"
+              >
+                查看
+              </el-button>
+              <el-button
+                type="warning"
+                size="small"
+                v-if="hasPermission('menu_management:update')"
+                @click="handleEdit(row)"
+              >
+                编辑
+              </el-button>
+              <el-button
+                type="danger"
+                size="small"
+                v-if="hasPermission('menu_management:delete')"
+                @click="handleDelete(row)"
+              >
+                删除
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
     </div>
     
     <!-- 菜单表单对话框 -->
@@ -494,6 +497,8 @@ onUnmounted(() => {
   padding: 20px;
   border-radius: 4px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
 }
 
 .search-bar {
@@ -508,5 +513,10 @@ onUnmounted(() => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
+}
+
+.table-wrapper {
+  flex: 1;
+  min-height: 260px;
 }
 </style>

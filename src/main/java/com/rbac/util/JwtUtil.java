@@ -15,10 +15,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * JWT工具类
+ * JWT工具
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @Component
@@ -73,7 +73,7 @@ public class JwtUtil {
   }
 
   /**
-   * 从token中获取过期时间
+   * 从token中获取过期时
    */
   public Date getExpirationDateFromToken(String token) {
     Claims claims = getClaimsFromToken(token);

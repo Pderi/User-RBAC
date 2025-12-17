@@ -9,10 +9,10 @@ import java.util.List;
 
 /**
  * 菜单数据传输对象
- * 用于业务逻辑处理，不包含数据库相关注解
+ * 用于业务逻辑处理，不包含数据库相关注
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class MenuDTO {
@@ -26,14 +26,14 @@ public class MenuDTO {
    * 菜单名称
    */
   @NotBlank(message = "菜单名称不能为空")
-  @Size(max = 50, message = "菜单名称长度不能超过50位")
+  @Size(max = 50, message = "菜单名称长度不能超过50")
   private String menuName;
 
   /**
    * 菜单代码
    */
   @NotBlank(message = "菜单代码不能为空")
-  @Size(max = 50, message = "菜单代码长度不能超过50位")
+  @Size(max = 50, message = "菜单代码长度不能超过50")
   private String menuCode;
 
   /**
@@ -49,13 +49,13 @@ public class MenuDTO {
   /**
    * 路由路径
    */
-  @Size(max = 200, message = "路由路径长度不能超过200位")
+  @Size(max = 200, message = "路由路径长度不能超过200")
   private String path;
 
   /**
    * 图标
    */
-  @Size(max = 50, message = "图标长度不能超过50位")
+  @Size(max = 50, message = "图标长度不能超过50")
   private String icon;
 
   /**
@@ -79,7 +79,7 @@ public class MenuDTO {
   private LocalDateTime updateTime;
 
   /**
-   * 子菜单列表
+   * 子菜单列
    */
   private List<MenuDTO> children;
 

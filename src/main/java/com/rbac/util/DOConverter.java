@@ -8,10 +8,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * DO和DTO转换工具类
+ * DO和DTO转换工具
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 public class DOConverter {
 
@@ -26,7 +26,7 @@ public class DOConverter {
     BeanUtils.copyProperties(userDO, userDTO);
     userDTO.setCreateTime(userDO.getCreatedAt());
     userDTO.setUpdateTime(userDO.getUpdatedAt());
-    // 将 roles 字段映射到 roleNames
+    // roles 字段映射roleNames
     userDTO.setRoleNames(userDO.getRoles());
     return userDTO;
   }
@@ -138,7 +138,7 @@ public class DOConverter {
   }
 
   /**
-   * PermissionDO转PermissionDTO（简化版）
+   * PermissionDO转PermissionDTO（简化版
    */
   public static PermissionDTO convertToPermissionDTO(PermissionDO permissionDO) {
     if (permissionDO == null) {
@@ -152,7 +152,7 @@ public class DOConverter {
   }
 
   /**
-   * PermissionDTO转PermissionDO（简化版）
+   * PermissionDTO转PermissionDO（简化版
    */
   public static PermissionDO convertToPermissionDO(PermissionDTO permissionDTO) {
     if (permissionDTO == null) {

@@ -8,8 +8,8 @@ import java.util.List;
 /**
  * 分页结果封装
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 @Builder
@@ -36,7 +36,7 @@ public class PageResult<T> {
   private Long size;
 
   /**
-   * 总页数
+   * 总页
    */
   private Long pages;
 

@@ -18,10 +18,10 @@ import javax.validation.ConstraintViolationException;
 import java.util.Set;
 
 /**
- * 全局异常处理器
+ * 全局异常处理
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @RestControllerAdvice
@@ -110,6 +110,6 @@ public class GlobalExceptionHandler {
   @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
   public Result<Void> handleException(Exception e) {
     log.error("系统异常: ", e);
-    return Result.error(500, "系统异常，请联系管理员");
+    return Result.error(500, "系统异常，请联系管理");
   }
 }

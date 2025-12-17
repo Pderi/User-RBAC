@@ -5,8 +5,8 @@ import org.springframework.context.annotation.Configuration;
 /**
  * MyBatis Plus配置
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Configuration
 public class MybatisPlusConfig {

@@ -19,10 +19,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 角色管理控制器
+ * 角色管理控制
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @RestController
@@ -58,7 +58,7 @@ public class RoleController {
   }
 
   /**
-   * 获取所有角色（用于下拉选择）
+   * 获取所有角色（用于下拉选择
    */
   @PreAuthorize("hasAuthority('role_management:query')")
   @GetMapping("/all")
@@ -131,12 +131,20 @@ public class RoleController {
       @PathVariable Long id,
       @RequestBody Map<String, Object> request) {
     @SuppressWarnings("unchecked")
-    List<Long> menuIds = (List<Long>) request.get("menuIds");
+    List<Object> menuIdObjects = (List<Object>) request.get("menuIds");
     @SuppressWarnings("unchecked")
     List<String> operationCodes = (List<String>) request.get("operationCodes");
 
-    if (menuIds == null || operationCodes == null) {
-      return Result.error("菜单ID和操作代码列表不能为空");
+    if (menuIdObjects == null || operationCodes == null) {
+      return Result.error("菜单ID和操作代码列表不能为");
+    }
+
+    // 统一将菜单ID转换Long，避Integer/Long 类型不匹
+    List<Long> menuIds = new ArrayList<>();
+    for (Object obj : menuIdObjects) {
+      if (obj instanceof Number) {
+        menuIds.add(((Number) obj).longValue());
+      }
     }
 
     // 将菜单ID和操作代码组合成权限列表

@@ -15,10 +15,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 用户管理控制器
+ * 用户管理控制
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @RestController
@@ -94,7 +94,7 @@ public class UserController {
   public Result<Void> resetPassword(@PathVariable Long id, @RequestBody Map<String, String> request) {
     String newPassword = request.get("newPassword");
     if (newPassword == null || newPassword.trim().isEmpty()) {
-      return Result.error("新密码不能为空");
+      return Result.error("新密码不能为");
     }
     userService.resetPassword(id, newPassword);
     return Result.success("密码重置成功");
@@ -135,7 +135,7 @@ public class UserController {
   }
 
   /**
-   * 检查用户权限
+   * 检查用户权
    */
   @PreAuthorize("hasAuthority('user_management:query')")
   @PostMapping("/{id}/check-permission")
@@ -146,14 +146,14 @@ public class UserController {
     String operationCode = request.get("operationCode");
 
     if (menuCode == null || operationCode == null) {
-      return Result.error("菜单代码和操作代码不能为空");
+      return Result.error("菜单代码和操作代码不能为");
     }
 
     boolean hasPermission = userService.hasPermission(id, menuCode, operationCode);
 
     Map<String, Object> data = Map.of(
         "hasPermission", hasPermission,
-        "message", hasPermission ? "有权限" : "无此权限");
+        "message", hasPermission ? "错误": "用户没有此权限");
 
     return Result.success(data);
   }

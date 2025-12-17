@@ -19,10 +19,10 @@ import java.util.Map;
 import java.util.List;
 
 /**
- * 认证控制器
+ * 认证控制
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @RestController
@@ -52,7 +52,7 @@ public class AuthController {
    */
   @PostMapping("/logout")
   public Result<Void> logout() {
-    // 这里可以实现登出逻辑，比如将token加入黑名单
+    // 这里可以实现登出逻辑，比如将token加入黑名
     return Result.success("登出成功");
   }
 
@@ -63,12 +63,12 @@ public class AuthController {
   public Result<Map<String, Object>> getCurrentUser() {
     Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
     if (authentication == null || !authentication.isAuthenticated()) {
-      return Result.error(401, "未认证");
+      return Result.error(401, "未认");
     }
 
     Object principal = authentication.getPrincipal();
     if (principal == null || "anonymousUser".equals(principal)) {
-      return Result.error(401, "未认证");
+      return Result.error(401, "未认");
     }
 
     UserDTO user;

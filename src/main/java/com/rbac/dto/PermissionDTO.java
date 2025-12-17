@@ -9,10 +9,10 @@ import java.time.LocalDateTime;
 
 /**
  * 权限数据传输对象
- * 用于业务逻辑处理，不包含数据库相关注解
+ * 用于业务逻辑处理，不包含数据库相关注
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class PermissionDTO {
@@ -26,14 +26,14 @@ public class PermissionDTO {
    * 权限名称
    */
   @NotBlank(message = "权限名称不能为空")
-  @Size(max = 50, message = "权限名称长度不能超过50位")
+  @Size(max = 50, message = "权限名称长度不能超过50")
   private String permissionName;
 
   /**
    * 权限代码
    */
   @NotBlank(message = "权限代码不能为空")
-  @Size(max = 50, message = "权限代码长度不能超过50位")
+  @Size(max = 50, message = "权限代码长度不能超过50")
   private String permissionCode;
 
   /**
@@ -56,7 +56,7 @@ public class PermissionDTO {
   /**
    * 权限描述
    */
-  @Size(max = 200, message = "权限描述长度不能超过200位")
+  @Size(max = 200, message = "权限描述长度不能超过200")
   private String description;
 
   /**

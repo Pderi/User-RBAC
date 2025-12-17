@@ -12,8 +12,8 @@ import java.util.List;
 /**
  * 角色Mapper接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Mapper
 public interface RoleMapper extends BaseMapper<RoleDO> {
@@ -31,7 +31,7 @@ public interface RoleMapper extends BaseMapper<RoleDO> {
     List<String> selectRolePermissions(@Param("roleId") Long roleId);
 
     /**
-     * 检查角色代码是否存在
+     * 检查角色代码是否存
      */
     int checkRoleCodeExists(@Param("roleCode") String roleCode, @Param("excludeId") Long excludeId);
 
@@ -41,12 +41,12 @@ public interface RoleMapper extends BaseMapper<RoleDO> {
     int checkRoleUsedByUsers(@Param("roleId") Long roleId);
 
     /**
-     * 删除角色的所有权限
+     * 删除角色的所有权
      */
     void deleteRolePermissions(@Param("roleId") Long roleId);
 
     /**
-     * 为角色分配权限
+     * 为角色分配权
      */
     void insertRolePermission(@Param("roleId") Long roleId, @Param("menuId") Long menuId,
             @Param("operationCode") String operationCode);

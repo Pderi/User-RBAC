@@ -11,8 +11,8 @@ import java.util.Map;
 /**
  * 权限服务接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 public interface PermissionService extends IService<PermissionDO> {
 
@@ -23,7 +23,7 @@ public interface PermissionService extends IService<PermissionDO> {
       Long menuId, String operationType, String status);
 
   /**
-   * 获取所有权限列表
+   * 获取所有权限列
    */
   List<PermissionDTO> getAllPermissions();
 
@@ -43,7 +43,7 @@ public interface PermissionService extends IService<PermissionDO> {
   void assignRolePermissions(Long roleId, List<Long> permissionIds);
 
   /**
-   * 检查用户权限
+   * 检查用户权
    */
   boolean hasPermission(Long userId, String permissionCode);
 

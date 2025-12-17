@@ -4,17 +4,17 @@ import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 /**
- * 业务异常类
+ * 业务异常
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class BusinessException extends RuntimeException {
 
   /**
-   * 错误码
+   * 错误
    */
   private Integer code;
 

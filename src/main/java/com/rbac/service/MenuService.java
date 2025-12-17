@@ -10,8 +10,8 @@ import java.util.List;
 /**
  * 菜单服务接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 public interface MenuService extends IService<MenuDO> {
 
@@ -21,12 +21,12 @@ public interface MenuService extends IService<MenuDO> {
   PageResult<MenuDTO> getMenuPage(Long current, Long size, String menuName, String menuCode, String status);
 
   /**
-   * 获取菜单树
+   * 获取菜单
    */
   List<MenuDTO> getMenuTree();
 
   /**
-   * 获取所有菜单（平铺结构）
+   * 获取所有菜单（平铺结构
    */
   List<MenuDTO> getAllMenus();
 

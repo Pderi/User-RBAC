@@ -14,10 +14,10 @@ import javax.validation.Valid;
 import java.util.List;
 
 /**
- * 菜单管理控制器
+ * 菜单管理控制
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @RestController
@@ -46,7 +46,7 @@ public class MenuController {
   }
 
   /**
-   * 获取菜单树
+   * 获取菜单
    */
   @PreAuthorize("hasAuthority('menu_management:query')")
   @GetMapping
@@ -56,7 +56,7 @@ public class MenuController {
   }
 
   /**
-   * 获取所有菜单（平铺结构）
+   * 获取所有菜单（平铺结构
    */
   @PreAuthorize("hasAuthority('menu_management:query')")
   @GetMapping("/flat")

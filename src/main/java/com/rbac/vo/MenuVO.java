@@ -8,8 +8,8 @@ import java.util.List;
 /**
  * 菜单视图对象
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class MenuVO {
@@ -45,7 +45,7 @@ public class MenuVO {
   private Long parentId;
 
   /**
-   * 排序号
+   * 排序
    */
   private Integer sortOrder;
 
@@ -70,7 +70,7 @@ public class MenuVO {
   private LocalDateTime updateTime;
 
   /**
-   * 子菜单列表
+   * 子菜单列
    */
   private List<MenuVO> children;
 }

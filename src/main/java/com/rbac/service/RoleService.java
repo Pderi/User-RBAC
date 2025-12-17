@@ -11,8 +11,8 @@ import java.util.Map;
 /**
  * 角色服务接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 public interface RoleService extends IService<RoleDO> {
 
@@ -22,7 +22,7 @@ public interface RoleService extends IService<RoleDO> {
   PageResult<RoleDTO> getRolePage(Long current, Long size, String roleName, String roleCode, String status);
 
   /**
-   * 获取所有角色（用于下拉选择）
+   * 获取所有角色（用于下拉选择
    */
   List<RoleDTO> getAllRoles();
 

@@ -7,8 +7,8 @@ import java.time.LocalDateTime;
 /**
  * 权限视图对象
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class PermissionVO {

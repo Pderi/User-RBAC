@@ -10,14 +10,14 @@ import java.util.List;
 /**
  * 菜单Mapper接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Mapper
 public interface MenuMapper extends BaseMapper<MenuDO> {
 
   /**
-   * 查询菜单树
+   * 查询菜单
    */
   List<MenuDO> selectMenuTree();
 
@@ -32,12 +32,12 @@ public interface MenuMapper extends BaseMapper<MenuDO> {
   List<MenuDO> selectRoleMenus(@Param("roleId") Long roleId);
 
   /**
-   * 检查菜单代码是否存在
+   * 检查菜单代码是否存
    */
   int checkMenuCodeExists(@Param("menuCode") String menuCode, @Param("excludeId") Long excludeId);
 
   /**
-   * 检查菜单是否有子菜单
+   * 检查菜单是否有子菜
    */
   int checkMenuHasChildren(@Param("menuId") Long menuId);
 

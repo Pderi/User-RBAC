@@ -19,8 +19,8 @@ import java.util.Arrays;
 /**
  * Spring Security配置
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Configuration
 @EnableWebSecurity
@@ -43,14 +43,14 @@ public class SecurityConfig {
                 .and()
                 // 配置授权规则
                 .authorizeRequests()
-                // 允许访问的路径
+                // 允许访问的路
                 .antMatchers("/api/auth/login", "/api/auth/logout").permitAll()
                 .antMatchers("/api/health").permitAll()
                 .antMatchers("/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                // 其他请求需要认证
+                // 其他请求需要认
                 .anyRequest().authenticated()
                 .and()
-                // 添加JWT过滤器
+                // 添加JWT过滤
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 // 配置异常处理
                 .exceptionHandling()

@@ -23,10 +23,10 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /**
- * 用户服务实现类
+ * 用户服务实现
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @Service
@@ -46,7 +46,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
         .eq(UserDO::getStatus, "active"));
 
     if (userDO == null) {
-      log.warn("用户不存在: username={}", username);
+      log.warn("用户不存 username={}", username);
       throw new BusinessException("用户名或密码错误");
     }
 
@@ -81,7 +81,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   public UserDTO getUserById(Long id) {
     UserDO userDO = this.getById(id);
     if (userDO == null) {
-      throw new BusinessException("用户不存在");
+      throw new BusinessException("用户不存");
     }
     return DOConverter.toUserDTO(userDO);
   }
@@ -99,15 +99,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   @Override
   @Transactional(rollbackFor = Exception.class)
   public void createUser(UserDTO userDTO) {
-    // 检查用户名是否已存在
+    // 检查用户名是否已存
     if (baseMapper.checkUsernameExists(userDTO.getUsername(), null) > 0) {
       throw new BusinessException("用户名已存在");
     }
 
-    // 检查邮箱是否已存在（如果提供了邮箱）
+    // 检查邮箱是否已存在（如果提供了邮箱
     if (StrUtil.isNotBlank(userDTO.getEmail()) &&
         baseMapper.checkEmailExists(userDTO.getEmail(), null) > 0) {
-      throw new BusinessException("邮箱已存在");
+      throw new BusinessException("邮箱已存");
     }
 
     // 创建用户
@@ -120,7 +120,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
     // 分配角色
     if (userDTO.getRoleIds() != null && !userDTO.getRoleIds().isEmpty()) {
       // 这里应该调用角色分配服务
-      log.info("为用户 {} 分配角色: {}", userDO.getId(), userDTO.getRoleIds());
+      log.info("为用{} 分配角色: {}", userDO.getId(), userDTO.getRoleIds());
     }
   }
 
@@ -129,7 +129,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   public void updateUser(Long id, UserDTO userDTO) {
     UserDO userDO = this.getById(id);
     if (userDO == null) {
-      throw new BusinessException("用户不存在");
+      throw new BusinessException("用户不存");
     }
 
     // 检查邮箱是否被其他用户使用
@@ -145,7 +145,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
     // 更新角色
     if (userDTO.getRoleIds() != null) {
       // 这里应该调用角色分配服务
-      log.info("更新用户 {} 的角色: {}", id, userDTO.getRoleIds());
+      log.info("更新用户 {} 的角 {}", id, userDTO.getRoleIds());
     }
   }
 
@@ -154,13 +154,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   public void deleteUser(Long id) {
     UserDO userDO = this.getById(id);
     if (userDO == null) {
-      throw new BusinessException("用户不存在");
+      throw new BusinessException("用户不存");
     }
 
     // 不能删除自己
     // 这里需要从SecurityContext中获取当前用户ID
     // if (id.equals(getCurrentUserId())) {
-    // throw new BusinessException("不能删除自己的账户");
+    // throw new BusinessException("不能删除自己的账);
     // }
 
     this.removeById(id);
@@ -170,7 +170,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   public void resetPassword(Long id, String newPassword) {
     UserDO userDO = this.getById(id);
     if (userDO == null) {
-      throw new BusinessException("用户不存在");
+      throw new BusinessException("用户不存");
     }
 
     userDO.setPassword(passwordEncoder.encode(newPassword));
@@ -181,11 +181,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   public void changePassword(Long userId, String oldPassword, String newPassword) {
     UserDO userDO = this.getById(userId);
     if (userDO == null) {
-      throw new BusinessException("用户不存在");
+      throw new BusinessException("用户不存");
     }
 
     if (!matchesPassword(oldPassword, userDO.getPassword())) {
-      throw new BusinessException("原密码错误");
+      throw new BusinessException("原密码错");
     }
 
     userDO.setPassword(passwordEncoder.encode(newPassword));
@@ -197,10 +197,10 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   public void assignUserRoles(Long userId, List<Long> roleIds) {
     UserDO userDO = this.getById(userId);
     if (userDO == null) {
-      throw new BusinessException("用户不存在");
+      throw new BusinessException("用户不存");
     }
 
-    // 先删除用户的所有角色
+    // 先删除用户的所有角
     baseMapper.deleteUserRoles(userId);
 
     // 为用户分配新角色
@@ -208,7 +208,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
       baseMapper.insertUserRole(userId, roleId);
     }
 
-    log.info("为用户 {} 分配角色成功: {}", userId, roleIds);
+    log.info("为用{} 分配角色成功: {}", userId, roleIds);
   }
 
   @Override
@@ -253,7 +253,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, UserDO> implements 
   }
 
   /**
-   * 判断密码是否已加密
+   * 判断密码是否已加
    */
   private boolean isPasswordEncoded(String password) {
     return password != null && password.startsWith("$2a$");

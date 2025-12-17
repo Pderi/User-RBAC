@@ -10,8 +10,8 @@ import java.util.List;
 /**
  * 用户服务接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 public interface UserService extends IService<UserDO> {
 
@@ -31,7 +31,7 @@ public interface UserService extends IService<UserDO> {
   UserDTO getUserById(Long id);
 
   /**
-   * 根据用户名查询用户
+   * 根据用户名查询用
    */
   UserDTO getUserByUsername(String username);
 
@@ -76,7 +76,7 @@ public interface UserService extends IService<UserDO> {
   List<String> getUserPermissions(Long userId);
 
   /**
-   * 检查用户权限
+   * 检查用户权
    */
   boolean hasPermission(Long userId, String menuCode, String operationCode);
 }

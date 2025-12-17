@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
  * 角色数据对象
  * 用于数据库操作，包含所有数据库字段
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -68,8 +68,7 @@ public class RoleDO {
   private Integer deleted;
 
   /**
-   * 用户数量（用于查询结果，非数据库字段）
-   */
+   * 用户数量（用于查询结果，非数据库字段   */
   @TableField(exist = false)
   private Long userCount;
 }

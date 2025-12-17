@@ -12,14 +12,14 @@ import java.util.List;
 /**
  * 用户Mapper接口
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Mapper
 public interface UserMapper extends BaseMapper<UserDO> {
 
   /**
-   * 分页查询用户列表（带角色信息）
+   * 分页查询用户列表（带角色信息
    */
   Page<UserDO> selectUserPageWithRoles(Page<UserDO> page, @Param("username") String username,
       @Param("realName") String realName,
@@ -46,17 +46,17 @@ public interface UserMapper extends BaseMapper<UserDO> {
   int checkUsernameExists(@Param("username") String username, @Param("excludeId") Long excludeId);
 
   /**
-   * 检查邮箱是否存在
+   * 检查邮箱是否存
    */
   int checkEmailExists(@Param("email") String email, @Param("excludeId") Long excludeId);
 
   /**
-   * 删除用户的所有角色
+   * 删除用户的所有角
    */
   void deleteUserRoles(@Param("userId") Long userId);
 
   /**
-   * 为用户分配角色
+   * 为用户分配角
    */
   void insertUserRole(@Param("userId") Long userId, @Param("roleId") Long roleId);
 }

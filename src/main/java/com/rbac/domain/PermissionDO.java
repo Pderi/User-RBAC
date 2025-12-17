@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
  * 权限数据对象
  * 用于数据库操作，包含所有数据库字段
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)

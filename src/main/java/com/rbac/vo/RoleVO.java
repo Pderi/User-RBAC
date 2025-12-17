@@ -8,8 +8,8 @@ import java.util.List;
 /**
  * 角色视图对象
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class RoleVO {

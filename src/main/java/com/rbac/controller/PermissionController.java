@@ -15,10 +15,10 @@ import javax.validation.Valid;
 import java.util.List;
 
 /**
- * 权限管理控制器（简化版）
+ * 权限管理控制器（简化版
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @RestController
@@ -50,7 +50,7 @@ public class PermissionController {
   }
 
   /**
-   * 获取所有权限列表
+   * 获取所有权限列
    */
   @PreAuthorize("hasAuthority('permission_management:query')")
   @GetMapping("/all")
@@ -67,7 +67,7 @@ public class PermissionController {
   public Result<PermissionDTO> getPermissionById(@PathVariable Long id) {
     PermissionDO permission = permissionService.getById(id);
     if (permission == null) {
-      return Result.error("权限不存在");
+      return Result.error("权限不存");
     }
     PermissionDTO dto = com.rbac.util.DOConverter.convertToPermissionDTO(permission);
     return Result.success(dto);
@@ -98,7 +98,7 @@ public class PermissionController {
     try {
       PermissionDO existingPermission = permissionService.getById(id);
       if (existingPermission == null) {
-        return Result.error("权限不存在");
+        return Result.error("权限不存");
       }
 
       permissionDTO.setId(id);
@@ -120,7 +120,7 @@ public class PermissionController {
     try {
       PermissionDO permission = permissionService.getById(id);
       if (permission == null) {
-        return Result.error("权限不存在");
+        return Result.error("权限不存");
       }
 
       permissionService.removeById(id);
@@ -184,7 +184,7 @@ public class PermissionController {
   public Result<PermissionDTO> getByPermissionCode(@PathVariable String permissionCode) {
     PermissionDTO permission = permissionService.getByPermissionCode(permissionCode);
     if (permission == null) {
-      return Result.error("权限不存在");
+      return Result.error("权限不存");
     }
     return Result.success(permission);
   }

@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.List;
 
 /**
- * 已认证用户信息
+ * 已认证用户信
  */
 @Data
 @AllArgsConstructor
@@ -21,7 +21,7 @@ public class AuthenticatedUser implements Serializable {
   private Long id;
 
   /**
-   * 用户名
+   * 用户
    */
   private String username;
 
@@ -36,7 +36,7 @@ public class AuthenticatedUser implements Serializable {
   private String email;
 
   /**
-   * 用户状态
+   * 用户状
    */
   private String status;
 

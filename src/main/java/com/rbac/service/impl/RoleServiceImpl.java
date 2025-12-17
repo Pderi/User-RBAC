@@ -21,10 +21,10 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 角色服务实现类
+ * 角色服务实现
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @Service
@@ -55,7 +55,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
   public RoleDTO getRoleById(Long id) {
     RoleDO roleDO = this.getById(id);
     if (roleDO == null) {
-      throw new BusinessException("角色不存在");
+      throw new BusinessException("角色不存");
     }
     return DOConverter.toRoleDTO(roleDO);
   }
@@ -65,7 +65,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
   public void createRole(RoleDTO roleDTO) {
     // 检查角色代码是否已存在
     if (baseMapper.checkRoleCodeExists(roleDTO.getRoleCode(), null) > 0) {
-      throw new BusinessException("角色代码已存在");
+      throw new BusinessException("角色代码已存");
     }
 
     RoleDO roleDO = DOConverter.toRoleDO(roleDTO);
@@ -75,7 +75,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
     // 分配权限
     if (roleDTO.getPermissionIds() != null && !roleDTO.getPermissionIds().isEmpty()) {
       // 这里应该调用权限分配服务
-      log.info("为角色 {} 分配权限: {}", roleDO.getId(), roleDTO.getPermissionIds());
+      log.info("为角{} 分配权限: {}", roleDO.getId(), roleDTO.getPermissionIds());
     }
   }
 
@@ -84,7 +84,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
   public void updateRole(Long id, RoleDTO roleDTO) {
     RoleDO roleDO = this.getById(id);
     if (roleDO == null) {
-      throw new BusinessException("角色不存在");
+      throw new BusinessException("角色不存");
     }
 
     // 检查角色代码是否被其他角色使用
@@ -100,7 +100,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
     // 更新权限
     if (roleDTO.getPermissionIds() != null) {
       // 这里应该调用权限分配服务
-      log.info("更新角色 {} 的权限: {}", id, roleDTO.getPermissionIds());
+      log.info("更新角色 {} 的权 {}", id, roleDTO.getPermissionIds());
     }
   }
 
@@ -109,12 +109,12 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
   public void deleteRole(Long id) {
     RoleDO roleDO = this.getById(id);
     if (roleDO == null) {
-      throw new BusinessException("角色不存在");
+      throw new BusinessException("角色不存");
     }
 
     // 检查角色是否被用户使用
     if (baseMapper.checkRoleUsedByUsers(id) > 0) {
-      throw new BusinessException("该角色正在被用户使用，无法删除");
+      throw new BusinessException("该角色正在被用户使用，无法删");
     }
 
     this.removeById(id);
@@ -146,10 +146,10 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
   public void assignRolePermissions(Long roleId, List<Map<String, Object>> permissions) {
     RoleDO roleDO = this.getById(roleId);
     if (roleDO == null) {
-      throw new BusinessException("角色不存在");
+      throw new BusinessException("角色不存");
     }
 
-    // 先删除角色的所有权限
+    // 先删除角色的所有权
     baseMapper.deleteRolePermissions(roleId);
 
     // 为角色分配新权限
@@ -161,7 +161,7 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, RoleDO> implements 
       }
     }
 
-    log.info("为角色 {} 分配权限成功: {}", roleId, permissions);
+    log.info("为角{} 分配权限成功: {}", roleId, permissions);
   }
 
   @Override

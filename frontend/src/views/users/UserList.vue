@@ -64,61 +64,64 @@
       </div>
       
       <!-- 表格 -->
-      <el-table
-        :data="tableData"
-        v-loading="loading"
-        stripe
-        border
-        style="width: 100%"
-      >
-        <el-table-column prop="id" label="ID" width="80" />
-        <el-table-column prop="username" label="用户名" min-width="150" show-overflow-tooltip />
-        <el-table-column prop="realName" label="真实姓名" min-width="150" show-overflow-tooltip />
-        <el-table-column prop="status" label="状态" width="120">
-          <template #default="{ row }">
-            <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
-              {{ row.status === 'active' ? '激活' : '禁用' }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="createdAt" label="创建时间" min-width="200" />
-        <el-table-column label="操作" fixed="right" min-width="280">
-          <template #default="{ row }">
-            <el-button
-              type="primary"
-              size="small"
-              v-if="hasPermission('user_management:query')"
-              @click="handleView(row)"
-            >
-              查看
-            </el-button>
-            <el-button
-              type="warning"
-              size="small"
-              v-if="hasPermission('user_management:update')"
-              @click="handleEdit(row)"
-            >
-              编辑
-            </el-button>
-            <el-button
-              type="info"
-              size="small"
-              v-if="hasPermission('user_management:update')"
-              @click="handleAssignRole(row)"
-            >
-              分配角色
-            </el-button>
-            <el-button
-              type="danger"
-              size="small"
-              v-if="hasPermission('user_management:delete')"
-              @click="handleDelete(row)"
-            >
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="table-wrapper">
+        <el-table
+          :data="tableData"
+          v-loading="loading"
+          stripe
+          border
+          style="width: 100%"
+          height="100%"
+        >
+          <el-table-column prop="id" label="ID" width="80" />
+          <el-table-column prop="username" label="用户名" min-width="150" show-overflow-tooltip />
+          <el-table-column prop="realName" label="真实姓名" min-width="150" show-overflow-tooltip />
+          <el-table-column prop="status" label="状态" width="120">
+            <template #default="{ row }">
+              <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
+                {{ row.status === 'active' ? '激活' : '禁用' }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="createdAt" label="创建时间" min-width="200" />
+          <el-table-column label="操作" fixed="right" min-width="280">
+            <template #default="{ row }">
+              <el-button
+                type="primary"
+                size="small"
+                v-if="hasPermission('user_management:query')"
+                @click="handleView(row)"
+              >
+                查看
+              </el-button>
+              <el-button
+                type="warning"
+                size="small"
+                v-if="hasPermission('user_management:update')"
+                @click="handleEdit(row)"
+              >
+                编辑
+              </el-button>
+              <el-button
+                type="info"
+                size="small"
+                v-if="hasPermission('user_management:update')"
+                @click="handleAssignRole(row)"
+              >
+                分配角色
+              </el-button>
+              <el-button
+                type="danger"
+                size="small"
+                v-if="hasPermission('user_management:delete')"
+                @click="handleDelete(row)"
+              >
+                删除
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
       
       <!-- 分页 -->
       <div class="table-pagination">
@@ -513,6 +516,11 @@ onUnmounted(() => {
 .table-pagination {
   margin-top: 16px;
   text-align: right;
+}
+
+.table-wrapper {
+  flex: 1;
+  min-height: 260px;
 }
 
 .role-assignment {

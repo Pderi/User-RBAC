@@ -18,10 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * 菜单服务实现类
+ * 菜单服务实现
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Slf4j
 @Service
@@ -69,7 +69,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, MenuDO> implements 
   public MenuDTO getMenuById(Long id) {
     MenuDO menuDO = this.getById(id);
     if (menuDO == null) {
-      throw new BusinessException("菜单不存在");
+      throw new BusinessException("菜单不存");
     }
     return DOConverter.toMenuDTO(menuDO);
   }
@@ -79,7 +79,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, MenuDO> implements 
   public void createMenu(MenuDTO menuDTO) {
     // 检查菜单代码是否已存在
     if (baseMapper.checkMenuCodeExists(menuDTO.getMenuCode(), null) > 0) {
-      throw new BusinessException("菜单代码已存在");
+      throw new BusinessException("菜单代码已存");
     }
 
     // 检查父菜单是否存在
@@ -99,7 +99,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, MenuDO> implements 
   public void updateMenu(Long id, MenuDTO menuDTO) {
     MenuDO existingMenuDO = this.getById(id);
     if (existingMenuDO == null) {
-      throw new BusinessException("菜单不存在");
+      throw new BusinessException("菜单不存");
     }
 
     // 检查菜单代码是否被其他菜单使用
@@ -128,17 +128,17 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, MenuDO> implements 
   public void deleteMenu(Long id) {
     MenuDO menuDO = this.getById(id);
     if (menuDO == null) {
-      throw new BusinessException("菜单不存在");
+      throw new BusinessException("菜单不存");
     }
 
-    // 检查是否有子菜单
+    // 检查是否有子菜
     if (baseMapper.checkMenuHasChildren(id) > 0) {
-      throw new BusinessException("该菜单下有子菜单，无法删除");
+      throw new BusinessException("该菜单下有子菜单，无法删");
     }
 
-    // 检查是否有角色使用此菜单
+    // 检查是否有角色使用此菜
     if (baseMapper.checkMenuUsedByRoles(id) > 0) {
-      throw new BusinessException("该菜单正在被角色使用，无法删除");
+      throw new BusinessException("该菜单正在被角色使用，无法删");
     }
 
     this.removeById(id);

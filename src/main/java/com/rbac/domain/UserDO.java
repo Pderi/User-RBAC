@@ -10,8 +10,8 @@ import java.time.LocalDateTime;
  * 用户数据对象
  * 用于数据库操作，包含所有数据库字段
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
@@ -25,8 +25,7 @@ public class UserDO {
   private Long id;
 
   /**
-   * 用户名
-   */
+   * 用户   */
   @TableField("username")
   private String username;
 
@@ -49,8 +48,7 @@ public class UserDO {
   private String realName;
 
   /**
-   * 手机号
-   */
+   * 手机   */
   @TableField("phone")
   private String phone;
 
@@ -80,8 +78,7 @@ public class UserDO {
   private Integer deleted;
 
   /**
-   * 角色名称列表（用于查询结果，非数据库字段）
-   */
+   * 角色名称列表（用于查询结果，非数据库字段   */
   @TableField(exist = false)
   private String roles;
 }

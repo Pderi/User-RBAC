@@ -5,14 +5,14 @@ import lombok.Data;
 /**
  * 统一响应结果封装
  * 
- * @author System
- * @since 2024-01-01
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class Result<T> {
 
   /**
-   * 响应码
+   * 响应
    */
   private Integer code;
 
@@ -27,7 +27,7 @@ public class Result<T> {
   private T data;
 
   /**
-   * 时间戳
+   * 时间
    */
   private Long timestamp;
 
@@ -54,14 +54,14 @@ public class Result<T> {
   }
 
   /**
-   * 成功响应（带数据）
+   * 成功响应（带数据
    */
   public static <T> Result<T> success(T data) {
     return new Result<>(200, "操作成功", data);
   }
 
   /**
-   * 成功响应（自定义消息）
+   * 成功响应（自定义消息
    */
   public static <T> Result<T> success(String message) {
     return new Result<>(200, message);
@@ -82,21 +82,21 @@ public class Result<T> {
   }
 
   /**
-   * 失败响应（自定义消息）
+   * 失败响应（自定义消息
    */
   public static <T> Result<T> error(String message) {
     return new Result<>(500, message);
   }
 
   /**
-   * 失败响应（自定义码和消息）
+   * 失败响应（自定义码和消息
    */
   public static <T> Result<T> error(Integer code, String message) {
     return new Result<>(code, message);
   }
 
   /**
-   * 失败响应（自定义码、消息和数据）
+   * 失败响应（自定义码、消息和数据
    */
   public static <T> Result<T> error(Integer code, String message, T data) {
     return new Result<>(code, message, data);

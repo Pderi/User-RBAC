@@ -66,50 +66,53 @@
       </div>
 
       <!-- 表格 -->
-      <el-table
-        v-loading="loading"
-        :data="tableData"
-        stripe
-        style="width: 100%"
-        @selection-change="handleSelectionChange"
-      >
-        <el-table-column type="selection" width="55" />
-        <el-table-column prop="roleName" label="角色名称" min-width="120" />
-        <el-table-column prop="roleCode" label="角色代码" min-width="120" />
-        <el-table-column prop="description" label="描述" min-width="200" show-overflow-tooltip />
-        <el-table-column prop="status" label="状态" width="100">
-          <template #default="{ row }">
-            <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
-              {{ row.status === 'active' ? '激活' : '禁用' }}
-            </el-tag>
-          </template>
-        </el-table-column>
-        <el-table-column prop="userCount" label="用户数量" width="100" />
-        <el-table-column prop="createdAt" label="创建时间" width="180">
-          <template #default="{ row }">
-            {{ formatDate(row.createdAt) }}
-          </template>
-        </el-table-column>
-        <el-table-column label="操作" width="280" fixed="right">
-          <template #default="{ row }">
-            <el-button type="primary" size="small" @click="handleEdit(row)">
-              编辑
-            </el-button>
-            <el-button type="success" size="small" @click="handleAssignPermissions(row)">
-              分配权限
-            </el-button>
-            <el-button type="info" size="small" @click="handleViewUsers(row)">
-              查看用户
-            </el-button>
-            <el-button type="warning" size="small" @click="handleToggleStatus(row)">
-              {{ row.status === 'active' ? '禁用' : '启用' }}
-            </el-button>
-            <el-button type="danger" size="small" @click="handleDelete(row)">
-              删除
-            </el-button>
-          </template>
-        </el-table-column>
-      </el-table>
+      <div class="table-wrapper">
+        <el-table
+          v-loading="loading"
+          :data="tableData"
+          stripe
+          style="width: 100%"
+          height="100%"
+          @selection-change="handleSelectionChange"
+        >
+          <el-table-column type="selection" width="55" />
+          <el-table-column prop="roleName" label="角色名称" min-width="120" />
+          <el-table-column prop="roleCode" label="角色代码" min-width="120" />
+          <el-table-column prop="description" label="描述" min-width="200" show-overflow-tooltip />
+          <el-table-column prop="status" label="状态" width="100">
+            <template #default="{ row }">
+              <el-tag :type="row.status === 'active' ? 'success' : 'danger'">
+                {{ row.status === 'active' ? '激活' : '禁用' }}
+              </el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="userCount" label="用户数量" width="100" />
+          <el-table-column prop="createdAt" label="创建时间" width="180">
+            <template #default="{ row }">
+              {{ formatDate(row.createdAt) }}
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" width="280" fixed="right">
+            <template #default="{ row }">
+              <el-button type="primary" size="small" @click="handleEdit(row)">
+                编辑
+              </el-button>
+              <el-button type="success" size="small" @click="handleAssignPermissions(row)">
+                分配权限
+              </el-button>
+              <el-button type="info" size="small" @click="handleViewUsers(row)">
+                查看用户
+              </el-button>
+              <el-button type="warning" size="small" @click="handleToggleStatus(row)">
+                {{ row.status === 'active' ? '禁用' : '启用' }}
+              </el-button>
+              <el-button type="danger" size="small" @click="handleDelete(row)">
+                删除
+              </el-button>
+            </template>
+          </el-table-column>
+        </el-table>
+      </div>
 
       <!-- 分页 -->
       <div class="pagination">
@@ -449,15 +452,16 @@ const handlePermissionCheck = (data: any, checked: any) => {
 // 提交权限分配
 const handlePermissionSubmit = async () => {
   try {
-    const checkedKeys = permissionTreeRef.value?.getCheckedKeys() || []
+    const checkedKeys = (permissionTreeRef.value?.getCheckedKeys() || []) as Array<string | number>
     
     // 解析选中的权限
     const menuIds: number[] = []
     const operationCodes: string[] = []
     
-    checkedKeys.forEach((key: string) => {
-      if (key.includes('-')) {
-        const [menuId, operationCode] = key.split('-')
+    checkedKeys.forEach((key) => {
+      const keyStr = String(key)
+      if (keyStr.includes('-')) {
+        const [menuId, operationCode] = keyStr.split('-')
         const menuIdNum = parseInt(menuId)
         if (!menuIds.includes(menuIdNum)) {
           menuIds.push(menuIdNum)
@@ -589,6 +593,8 @@ onMounted(() => {
   padding: 20px;
   border-radius: 4px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
 }
 
 .search-bar {
@@ -604,6 +610,11 @@ onMounted(() => {
 .pagination {
   margin-top: 20px;
   text-align: right;
+}
+
+.table-wrapper {
+  flex: 1;
+  min-height: 260px;
 }
 
 .permission-tree {

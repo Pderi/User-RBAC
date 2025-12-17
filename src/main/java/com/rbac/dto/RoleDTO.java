@@ -9,10 +9,9 @@ import java.util.List;
 
 /**
  * 角色数据传输对象
- * 用于业务逻辑处理，不包含数据库相关注解
- * 
- * @author System
- * @since 2024-01-01
+ * 用于业务逻辑处理，不包含数据库相关注 * 
+ * @author qjc
+ * @since 2025-12
  */
 @Data
 public class RoleDTO {
@@ -26,20 +25,20 @@ public class RoleDTO {
    * 角色名称
    */
   @NotBlank(message = "角色名称不能为空")
-  @Size(max = 50, message = "角色名称长度不能超过50位")
+  @Size(max = 50, message = "角色名称长度不能超过50")
   private String roleName;
 
   /**
    * 角色代码
    */
   @NotBlank(message = "角色代码不能为空")
-  @Size(max = 50, message = "角色代码长度不能超过50位")
+  @Size(max = 50, message = "角色代码长度不能超过50")
   private String roleCode;
 
   /**
    * 角色描述
    */
-  @Size(max = 200, message = "角色描述长度不能超过200位")
+  @Size(max = 200, message = "角色描述长度不能超过200")
   private String description;
 
   /**
